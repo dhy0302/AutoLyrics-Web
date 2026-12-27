@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auto Lyrics — 安卓自动逐字歌词</title>
+<meta name="description" content="Auto Lyrics 是一款开源的安卓自动歌词工具：读取系统播放状态，从五个内置源找到歌词，在桌面悬浮窗与 App 内逐字染色。不绑定播放器，凡是走 MediaSession 的都能用。" />
+<meta name="theme-color" content="#ffffff" />
+<meta property="og:title" content="Auto Lyrics — 安卓自动逐字歌词" />
+<meta property="og:description" content="不绑定播放器，读取系统播放状态，把歌词逐字贴在桌面上。开源、免费、2.3 MB。" />
+<meta property="og:image" content="assets/shots/s0.jpg" />
+<link rel="icon" type="image/png" href="assets/logo-192.png" />
+<link rel="apple-touch-icon" href="assets/logo-192.png" />
+<link rel="preload" as="image" href="assets/shots/s0.jpg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top" aria-label="Auto Lyrics 首页">
+      <img src="assets/logo-192.png" alt="" width="28" height="28" />
+      <span>Auto Lyrics</span>
+    </a>
+    <nav class="nav__links" aria-label="页面导航">
+      <a href="#features">功能</a>
+      <a href="#screens">界面</a>
+      <a href="#engine">取词</a>
+      <a href="#oss">开源</a>
+      <a href="#faq">问答</a>
+      <a class="nav__gh" href="https://github.com/dhy0302/AutoLyrics" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <a class="btn btn--sm" href="#download">下载</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">开源 · 免费 · Android 8.0+ · 2.3 MB</p>
+        <div class="hero__title">
+          <img class="hero__logo" src="assets/logo-192.png" alt="Auto Lyrics 图标" width="64" height="64" />
+          <h1 id="hero-title">Auto Lyrics</h1>
+        </div>
+        <p class="hero__lead">
+          你在任何 App 里听歌，它把歌词找出来，<strong>逐字</strong>贴在桌面上。
+        </p>
+        <p class="hero__sub">
+          不绑定播放器，凡是走 MediaSession 的都能用。后台自动识别曲目、从五个内置源择优取词，歌词页、桌面悬浮窗、通知栏共用同一份进度。
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="https://github.com/dhy0302/AutoLyrics/releases/latest" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+            下载 APK
+          </a>
+          <a class="btn btn--ghost" href="https://github.com/dhy0302/AutoLyrics" target="_blank" rel="noopener">
+            查看源码
+          </a>
+        </div>
+        <ul class="hero__meta">
+          <li>v1.20.11 · build 302</li>
+          <li>GPL-3.0</li>
+          <li>已有 <span class="stat-num" data-count="9">9</span> 个 Star</li>
+        </ul>
+        <span class="hand">↓ 向下滚动，看它长什么样</span>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="glow glow--green"></div>
+        <div class="glow glow--blue"></div>
+        <div class="phone phone--hero" data-tilt>
+          <img src="assets/shots/s0.jpg" alt="Auto Lyrics 歌词页：流光背景上的逐字歌词" width="1440" height="3136" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 为什么：四个痛点（来自原站 P3） ============ -->
+  <section class="section section--soft" id="why">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">起因</p>
+        <h2>为什么自己做一个</h2>
+        <p class="sec-lead">起因是在 Spotify 听歌时的四个具体不满——它们也几乎是同类播放器的通病。</p>
+      </header>
+      <div class="grid grid--4">
+        <article class="card card--pain">
+          <span class="pill pill--ok">已确认</span>
+          <h3>歌词只按行高亮</h3>
+          <p>以整行为单位切换高亮，没有逐字染色。</p>
+        </article>
+        <article class="card card--pain">
+          <span class="pill pill--ok">已确认</span>
+          <h3>部分歌曲没有歌词</h3>
+          <p>歌与词并非总能对上，冷门曲目常常空白。</p>
+        </article>
+        <article class="card card--pain">
+          <span class="pill pill--ok">已确认</span>
+          <h3>没有系统级悬浮歌词</h3>
+          <p>歌词只存在于 App 内，切出去就看不见。</p>
+        </article>
+        <article class="card card--pain">
+          <span class="pill pill--ok">已确认</span>
+          <h3>界面样式改不了</h3>
+          <p>字体、配色、动效都是固定的，不能按习惯调整。</p>
+        </article>
+      </div>
+
+      <div class="quote-card">
+        <p class="quote-card__text">「不绑定任何播放器 —— 凡是走 MediaSession 的都能用。」</p>
+        <figure class="shot shot--strip">
+          <img src="assets/shots/sp.jpg" alt="Spotify 歌词页：整行高亮" loading="lazy" width="1440" height="3136" />
+          <figcaption>Spotify 歌词页：整行高亮</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 是什么：信号链 ============ -->
+  <section class="section" id="what">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">定位</p>
+        <h2>它是什么</h2>
+        <p class="sec-lead">一个不绑定播放器的安卓自动歌词工具。只依赖系统开放能力，不读取任何 App 的私有接口。</p>
+      </header>
+
+      <div class="chain" role="list">
+        <div class="chain__node" role="listitem">
+          <span class="chain__idx">01</span>
+          <h3>任意音乐 App</h3>
+          <p>Spotify、网易云音乐、QQ 音乐…</p>
+        </div>
+        <div class="chain__node" role="listitem">
+          <span class="chain__idx">02</span>
+          <h3>MediaSession</h3>
+          <p>读取歌曲、进度、封面与播放态</p>
+        </div>
+        <div class="chain__node chain__node--focus" role="listitem">
+          <span class="chain__idx">03</span>
+          <h3>Auto Lyrics</h3>
+          <p>取词 · 匹配 · 逐字高亮</p>
+        </div>
+        <div class="chain__node" role="listitem">
+          <span class="chain__idx">04</span>
+          <h3>三处显示端</h3>
+          <p>歌词页 · 悬浮窗 · 通知栏</p>
+        </div>
+      </div>
+
+      <dl class="stats stats--row">
+        <div class="stats__item"><dt>五个</dt><dd>内置歌词源</dd></div>
+        <div class="stats__item"><dt>2.3 MB</dt><dd>release 包体积</dd></div>
+        <div class="stats__item"><dt>0</dt><dd>广告 · 插件 · 订阅</dd></div>
+        <div class="stats__item"><dt>8.0+</dt><dd>Android 最低版本</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ 下载 ============ -->
+  <section class="section section--dark" id="download">
+    <div class="wrap download__grid">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">安装</p>
+        <h2 class="h-on-dark">装上它，只要三步</h2>
+        <p class="sec-lead sec-lead--on-dark">首次安装需允许「安装未知来源应用」。APK 由 GitHub Actions 自动构建并发布，所有历史版本都保留在 Releases。</p>
+        <div class="download__cta">
+          <a class="btn btn--primary" href="https://github.com/dhy0302/AutoLyrics/releases/latest" target="_blank" rel="noopener">下载最新 APK</a>
+          <a class="btn btn--outline" href="https://github.com/dhy0302/AutoLyrics/releases" target="_blank" rel="noopener">全部历史版本</a>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="steps__item">
+          <span class="steps__n">01</span>
+          <div>
+            <h3>通知读取 <em class="tag tag--req">必需</em></h3>
+            <p>系统设置 → 通知 → 通知使用权 → 勾选 Auto Lyrics。没有它抓不到任何播放信息。</p>
+          </div>
+        </li>
+        <li class="steps__item">
+          <span class="steps__n">02</span>
+          <div>
+            <h3>悬浮窗</h3>
+            <p>应用 → 显示在其他应用上层，用于桌面歌词。</p>
+          </div>
+        </li>
+        <li class="steps__item">
+          <span class="steps__n">03</span>
+          <div>
+            <h3>发送通知</h3>
+            <p>Android 13+ 首次启动弹窗申请，通知栏显示播放信息。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 功能 ============ -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">能力</p>
+        <h2>你能用到的六件事</h2>
+        <p class="sec-lead">放歌之后，剩下的交给它：抓状态、找词、择优、算位置、失败重试，全程不用手动搜索或切换播放器。</p>
+      </header>
+
+      <div class="grid grid--3">
+        <article class="card card--feat">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <h3>自动识别播放</h3>
+          <p>扫描 MediaSession 读歌曲、进度、封面与播放态；多会话并存时用粘滞策略，不来回跳。</p>
+        </article>
+        <article class="card card--feat">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </div>
+          <h3>五源匹配</h3>
+          <p>QQ、网易云、酷狗、酷我、Lrclib 全部内置。歌名 0.55 + 歌手 0.25 + 时长 0.20，八轮递降阈值取最高分。</p>
+        </article>
+        <article class="card card--feat">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg>
+          </div>
+          <h3>逐字染色</h3>
+          <p>有逐字数据就做卡拉 OK 式擦亮，没有自动退回整行。独立时钟逐帧推进，三档精度可选。</p>
+        </article>
+        <article class="card card--feat">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <h3>桌面悬浮窗</h3>
+          <p>独立成层，不依赖 App 在前台。字号、颜色、透明、锁定、暂停自动隐藏都能调；锁定后点击穿透。</p>
+        </article>
+        <article class="card card--feat">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.7L19 9.5l-5.1 1.8L12 16l-1.9-4.7L5 9.5l5.1-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+          </div>
+          <h3>流光歌词页</h3>
+          <p>流动背景由封面驱动，纯 CPU 逐帧合成；字色随封面而变，每首歌都不一样。</p>
+        </article>
+        <article class="card card--feat">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></svg>
+          </div>
+          <h3>通知栏与保活</h3>
+          <p>常驻一条歌曲信息，展开即开关桌面歌词、锁定与否。前台服务加看门狗，长时间播放不掉线。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 界面画廊 ============ -->
+  <section class="section section--soft" id="screens">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">界面</p>
+        <h2>一眼看全它的样子</h2>
+        <p class="sec-lead">全部为真机截图，点击可放大。</p>
+      </header>
+
+      <div class="gallery">
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s0.jpg" data-caption="歌词页 · 流光背景与逐字染色" aria-label="放大查看：歌词页">
+            <img src="assets/shots/s0.jpg" alt="歌词页：流光背景与逐字高亮的歌词" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>歌词页</strong>流光背景 · 逐字染色</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s6.jpg" data-caption="歌词页 · 字色随封面而变" aria-label="放大查看：字色随封面而变">
+            <img src="assets/shots/s6.jpg" alt="歌词页：另一首歌的字色与流光" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>字色随封面</strong>每首歌都不一样</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s4.jpg" data-caption="精简模式" aria-label="放大查看：精简模式">
+            <img src="assets/shots/s4.jpg" alt="歌词页精简模式：只有歌词" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>精简模式</strong>只剩歌词，右上角可切回</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s7.jpg" data-caption="桌面悬浮窗 · 未锁定" aria-label="放大查看：桌面悬浮窗">
+            <img src="assets/shots/s7.jpg" alt="桌面悬浮窗：标题行、歌词与七项工具栏" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>桌面悬浮窗</strong>七项工具栏，随调随变</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s8.jpg" data-caption="桌面悬浮窗 · 透明背景与色轮" aria-label="放大查看：悬浮窗色轮">
+            <img src="assets/shots/s8.jpg" alt="桌面悬浮窗：透明背景与 HSV 色轮" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>颜色与透明</strong>HSV 色轮，实时生效</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s9.jpg" data-caption="桌面悬浮窗 · 锁定态" aria-label="放大查看：悬浮窗锁定态">
+            <img src="assets/shots/s9.jpg" alt="桌面悬浮窗锁定态：只剩歌词" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>锁定态</strong>只剩歌词，点击穿透</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s10.jpg" data-caption="通知栏 · 展开态" aria-label="放大查看：通知栏展开态">
+            <img src="assets/shots/s10.jpg" alt="通知栏：歌曲信息与两个快捷按钮" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>通知栏</strong>只放歌曲信息，展开有两个按钮</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s5.jpg" data-caption="取词引擎 · 三档时间精度" aria-label="放大查看：取词引擎设置">
+            <img src="assets/shots/s5.jpg" alt="设置-取词引擎：三档时间精度与同步修正" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>取词引擎</strong>200 / 100 / 50 ms 三档精度</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s11.jpg" data-caption="歌词源排查页 · 搜索与候选" aria-label="放大查看：歌词源排查页">
+            <img src="assets/shots/s11.jpg" alt="歌词源排查页：搜索区与候选卡片" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>歌词源排查</strong>每个源的候选与得分摊开看</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s12.jpg" data-caption="逐字时间轴诊断" aria-label="放大查看：逐字时间轴诊断">
+            <img src="assets/shots/s12.jpg" alt="歌词源排查页：逐字时间轴诊断" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>逐字诊断</strong>时钟、字表、偏移一目了然</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s13.jpg" data-caption="设置 · 一级目录" aria-label="放大查看：设置">
+            <img src="assets/shots/s13.jpg" alt="设置一级目录：外观、歌词源、监听范围、歌手别名、取词引擎、高级、关于" loading="lazy" width="1440" height="3136" />
+          </button>
+          <figcaption><strong>设置</strong>外观 · 歌词源 · 监听范围 · 取词引擎…</figcaption>
+        </figure>
+        <figure class="gitem">
+          <button class="gitem__btn" data-lightbox="assets/shots/s16.jpg" data-caption="设置 · 高级与缓存" aria-label="放大查看：高级设置">
+            <img src="assets/shots/s16.jpg" alt="设置-高级：缓存有效期、文件数与空间上限" loading="lazy" width="1440" height="3323" />
+          </button>
+          <figcaption><strong>缓存与高级</strong>有效期、容量上限都能调</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 取词引擎深潜 ============ -->
+  <section class="section" id="engine">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">取词</p>
+        <h2>五个源，怎么选出对的那首</h2>
+        <p class="sec-lead">默认顺序 QQ → 网易云 → 酷狗 → 酷我 → Lrclib，可在设置里开关与调序。所有源都是 Kotlin 内置，没有插件、没有订阅。</p>
+      </header>
+
+      <div class="grid grid--2">
+        <article class="card card--match">
+          <h3>综合得分</h3>
+          <p class="formula">0.55 × 歌名 + 0.25 × 歌手 + 0.20 × 时长</p>
+          <div class="bars" aria-hidden="true">
+            <div class="bars__row"><span>歌名</span><i style="--w:55%"></i><b>0.55</b></div>
+            <div class="bars__row"><span>歌手</span><i style="--w:25%"></i><b>0.25</b></div>
+            <div class="bars__row"><span>时长</span><i style="--w:20%"></i><b>0.20</b></div>
+          </div>
+          <p class="card__note">时长未知时该项不参与，其余权重等比放大；时长已知但不匹配仍会扣分。</p>
+        </article>
+
+        <article class="card card--thresholds">
+          <h3>八轮递降阈值</h3>
+          <p class="card__note">每一轮把所有启用的源各扫一遍，任一轮命中即返回；低于 0.70 不进候选池。</p>
+          <ol class="thr" aria-label="八轮阈值">
+            <li>1.00</li><li>0.97</li><li>0.95</li><li>0.90</li><li>0.85</li><li>0.80</li><li>0.75</li><li>0.70</li>
+          </ol>
+          <p class="card__note"><strong>全局最高分优先，同分时靠前的源优先。</strong></p>
+        </article>
+      </div>
+
+      <div class="srcs" role="table" aria-label="五个歌词源">
+        <div class="srcs__row srcs__row--head" role="row">
+          <span role="columnheader">源</span><span role="columnheader">格式</span><span role="columnheader">逐字</span><span role="columnheader">说明</span>
+        </div>
+        <div class="srcs__row" role="row"><span role="cell"><b>QQ 音乐</b></span><span role="cell">QRC / LRC</span><span role="cell"><em class="yes">是</em></span><span role="cell">默认首位，逐字覆盖最好；解密不通时回退明文 LRC</span></div>
+        <div class="srcs__row" role="row"><span role="cell"><b>网易云音乐</b></span><span role="cell">LRC / YRC</span><span role="cell"><em class="yes">是</em></span><span role="cell">识别 yrc 里的逐字正文；匿名接口公版覆盖率有限</span></div>
+        <div class="srcs__row" role="row"><span role="cell"><b>酷狗音乐</b></span><span role="cell">KRC</span><span role="cell"><em class="yes">是</em></span><span role="cell">每字带起止时间，真逐字体验最好</span></div>
+        <div class="srcs__row" role="row"><span role="cell"><b>酷我音乐</b></span><span role="cell">KRC / LRC</span><span role="cell"><em class="yes">是</em></span><span role="cell">走加密通道取逐字，通道不通时回退整行</span></div>
+        <div class="srcs__row" role="row"><span role="cell"><b>Lrclib</b></span><span role="cell">LRC</span><span role="cell"><em class="no">否</em></span><span role="cell">社区开源库，海外兜底</span></div>
+      </div>
+
+      <div class="grid grid--3 grid--tight">
+        <article class="card card--mini">
+          <h3>失败按退避重试</h3>
+          <p>3 / 10 / 30 / 60 / 120 秒，累计约 4 分钟；网络恢复自动补上，不用手动点重取。</p>
+        </article>
+        <article class="card card--mini">
+          <h3>成功的缓存才靠谱</h3>
+          <p>内存 64 槽、磁盘时间轴歌词默认无限期、「确实没有」只记 3 天；网络异常不写缓存，绝不把一次断网锁成「没歌词」。</p>
+        </article>
+        <article class="card card--mini">
+          <h3>对不上拍子？</h3>
+          <p>逐字时间轴诊断给出时钟、字表、偏移；−3000 ~ +3000 ms 全局微调，点任意一行跳到对应时间。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 用户反馈 ============ -->
+  <section class="section section--soft" id="voices">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">反馈</p>
+        <h2>有人说好用</h2>
+        <p class="sec-lead">来自真实用户的截图，原样呈现。</p>
+      </header>
+
+      <div class="voices">
+        <article class="voice">
+          <div class="voice__shots voice__shots--pair">
+            <button class="gitem__btn" data-lightbox="assets/shots/f1-post.jpg" data-caption="QQ 群里的分享帖" aria-label="放大查看：分享帖">
+              <img src="assets/shots/f1-post.jpg" alt="QQ 群聊中作者分享 Auto Lyric 的帖子" loading="lazy" width="1440" height="2525" />
+            </button>
+            <button class="gitem__btn" data-lightbox="assets/shots/f1-react.jpg" data-caption="群友回应" aria-label="放大查看：群友回应">
+              <img src="assets/shots/f1-react.jpg" alt="群友的点赞与回应" loading="lazy" width="1440" height="1835" />
+            </button>
+          </div>
+          <div class="voice__body">
+            <span class="voice__n">01</span>
+            <blockquote>回帖分享后，群友点了 7 个赞，还在持续回应。</blockquote>
+            <p class="voice__src">QQ 群「Lyricist New Start」· 2026-10</p>
+          </div>
+        </article>
+
+        <article class="voice">
+          <div class="voice__shots voice__shots--split">
+            <button class="gitem__btn" data-lightbox="assets/shots/f2-a.jpg" data-caption="用户反馈（上）" aria-label="放大查看：用户反馈上">
+              <img src="assets/shots/f2-a.jpg" alt="用户反馈：悬浮窗歌词太好用了" loading="lazy" width="1440" height="1867" />
+            </button>
+            <button class="gitem__btn" data-lightbox="assets/shots/f2-b.jpg" data-caption="用户反馈（下）" aria-label="放大查看：用户反馈下">
+              <img src="assets/shots/f2-b.jpg" alt="用户反馈续：字体与歌词源" loading="lazy" width="1440" height="2202" />
+            </button>
+          </div>
+          <div class="voice__body">
+            <span class="voice__n">02</span>
+            <blockquote>「兄弟你这个悬浮窗歌词太好用了……想看歌词的时候直接看就行了，牛逼啊」</blockquote>
+            <p class="voice__src">QQ 群「Lyricist New Start」· 2026-12-18</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 开源 ============ -->
+  <section class="section" id="oss">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">开源</p>
+        <h2>站在开源肩上</h2>
+        <p class="sec-lead">从语言到界面、从网络到封面，每一步都站在成熟的开源项目上。8 个核心依赖全部 Apache-2.0，GitHub 合计 152,983 stars；共使用 22 个开源项目，合计 302,175 stars。向开源社区致敬！</p>
+      </header>
+
+      <div class="oss-grid">
+        <a class="oss" href="https://github.com/JetBrains/kotlin" target="_blank" rel="noopener"><span class="oss__cat">语言 · 运行时</span><strong>Kotlin</strong><span class="oss__repo">JetBrains/kotlin</span><span class="oss__stars">53,699 ★</span></a>
+        <a class="oss" href="https://github.com/square/okhttp" target="_blank" rel="noopener"><span class="oss__cat">网络</span><strong>OkHttp</strong><span class="oss__repo">square/okhttp</span><span class="oss__stars">47,145 ★</span></a>
+        <a class="oss" href="https://github.com/material-components/material-components-android" target="_blank" rel="noopener"><span class="oss__cat">组件库</span><strong>Material Components</strong><span class="oss__repo">material-components-android</span><span class="oss__stars">17,509 ★</span></a>
+        <a class="oss" href="https://github.com/Kotlin/kotlinx.coroutines" target="_blank" rel="noopener"><span class="oss__cat">异步</span><strong>Kotlin Coroutines</strong><span class="oss__repo">Kotlin/kotlinx.coroutines</span><span class="oss__stars">13,834 ★</span></a>
+        <a class="oss" href="https://github.com/coil-kt/coil" target="_blank" rel="noopener"><span class="oss__cat">封面加载</span><strong>Coil</strong><span class="oss__repo">coil-kt/coil</span><span class="oss__stars">11,981 ★</span></a>
+        <a class="oss" href="https://github.com/androidx/androidx" target="_blank" rel="noopener"><span class="oss__cat">UI</span><strong>Jetpack Compose</strong><span class="oss__repo">androidx/androidx</span><span class="oss__stars">6,177 ★</span></a>
+        <a class="oss" href="https://github.com/compose-miuix-ui/miuix" target="_blank" rel="noopener"><span class="oss__cat">组件库</span><strong>Miuix</strong><span class="oss__repo">compose-miuix-ui/miuix</span><span class="oss__stars">2,155 ★</span></a>
+        <a class="oss" href="https://github.com/moriafly/salt-ui" target="_blank" rel="noopener"><span class="oss__cat">组件库</span><strong>SaltUI</strong><span class="oss__repo">moriafly/salt-ui</span><span class="oss__stars">483 ★</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 问答 ============ -->
+  <section class="section section--soft" id="faq">
+    <div class="wrap wrap--narrow">
+      <header class="sec-head sec-head--center">
+        <p class="eyebrow">问答</p>
+        <h2>你可能想问</h2>
+      </header>
+      <div class="faq">
+        <details>
+          <summary>支持哪些音乐 App？</summary>
+          <p>凡是走系统 MediaSession 的都能用：Spotify、网易云音乐、QQ 音乐、酷狗、酷我、椒盐音乐等。个别不暴露会话的 App 可以退到媒体通知兜底。</p>
+        </details>
+        <details>
+          <summary>会不会读取或上传我的数据？</summary>
+          <p>不会。它只读系统提供的媒体会话（歌名、进度、封面、播放态），取词请求只发给歌词源本身，没有账号、没有统计上报。</p>
+        </details>
+        <details>
+          <summary>为什么通知栏那条通知关不掉？</summary>
+          <p>它是后台服务的前台身份载体，撤掉它系统会回收进程，桌面歌词也会一起停。手动清掉它等同于停掉后台服务，重新打开 App 会自动恢复。</p>
+        </details>
+        <details>
+          <summary>为什么需要「通知读取」权限？</summary>
+          <p>没有它连一个播放会话都看不到——这是系统的硬性要求，App 只负责引导授权。</p>
+        </details>
+        <details>
+          <summary>怎么安装？有 Google Play 吗？</summary>
+          <p>没有上架应用商店（证书是自签名的），直接下载 GitHub Releases 里的 APK，侧载安装即可。首次安装需允许「安装未知来源应用」。</p>
+        </details>
+        <details>
+          <summary>怎么反馈问题或参与开发？</summary>
+          <p>在 GitHub 仓库提 Issue；变更记录在 CHANGELOG，所有历史版本都在 Releases 里，可以回退到任意旧构建。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 收尾 ============ -->
+  <section class="section finale" aria-labelledby="finale-title">
+    <div class="wrap finale__inner">
+      <img src="assets/logo-192.png" alt="" width="64" height="64" />
+      <h2 id="finale-title">Auto Lyrics</h2>
+      <p class="finale__lead">读取系统播放状态，自动匹配歌词源，在桌面悬浮窗与 App 内逐字高亮。</p>
+      <div class="finale__cta">
+        <a class="btn btn--primary" href="https://github.com/dhy0302/AutoLyrics/releases/latest" target="_blank" rel="noopener">下载 APK</a>
+        <a class="btn btn--ghost" href="https://github.com/dhy0302/AutoLyrics" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <p class="finale__meta">开源免费 · GPL-3.0-or-later · 如果觉得不错，欢迎给个 Star</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <strong>Auto Lyrics</strong>
+      <p>读取系统播放状态，自动匹配歌词源，在桌面悬浮窗与 App 内逐字高亮。</p>
+    </div>
+    <ul class="footer__links">
+      <li><a href="https://github.com/dhy0302/AutoLyrics" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://github.com/dhy0302/AutoLyrics/releases" target="_blank" rel="noopener">Releases</a></li>
+      <li><a href="https://github.com/dhy0302/AutoLyrics/issues" target="_blank" rel="noopener">Issues</a></li>
+      <li><a href="https://github.com/dhy0302/AutoLyrics/blob/master/LICENSE" target="_blank" rel="noopener">GPL-3.0 许可</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer__base">
+    <span>© 2026 Auto Lyrics · 个人开源项目</span>
+    <span>页面由 Auto Lyrics 项目介绍站（演讲版）重排而成</span>
+  </div>
+</footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lightbox__close" aria-label="关闭预览">×</button>
+  <img id="lightbox-img" alt="" />
+  <p id="lightbox-cap" class="lightbox__cap"></p>
+</div>
+
+<script src="main.js" defer></script>
+</body>
+</html>
