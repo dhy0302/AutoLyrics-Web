@@ -3,6 +3,7 @@
 Auto Lyrics 的开源项目展示页——排版参照 [saltplayer.com](https://saltplayer.com/) 的「双栏圆角首屏 + 大标题 + 设备分组 + 图文长卡 + 三列细节网格 + 两列页脚」，全部换成 Auto Lyrics 的真实文案与真机截图。
 
 - 纯静态：HTML + CSS + 少量原生 JS，无构建步骤、零依赖
+- 中 / 英文切换（右上角 `EN` / `中文` 按钮）：整页文案、标题、SEO 元信息、图片说明与文档链接同步切换，选择记忆在 `localStorage.al-lang`，也可用 `?lang=en` / `?lang=zh` 直达指定语言（首次访问跟随浏览器语言）
 - 亮色 / 暗色双主题（右上角切换，记忆在 localStorage），设计令牌与 Salt Player 官网同源
 - 适配桌面 / 平板 / 手机（600 / 840 / 1200 断点 + `prefers-reduced-motion`）
 - 截图全部为真机 1440 原生宽 JPEG，点击可放大灯箱
@@ -14,7 +15,7 @@ Auto Lyrics 的开源项目展示页——排版参照 [saltplayer.com](https://
 index.html     单页内容（导航 / 首屏 / 在你的设备上听 / 持续打磨逐字同步 /
                歌词页与桌面悬浮窗 / 五源取词与开源 / 真实反馈 / 页脚）
 styles.css     设计令牌与全部样式（蓝灰亮色 + 暗色，半径 28/48，响应式）
-main.js        明暗主题切换、灯箱预览
+main.js        中英文词条字典与切换、明暗主题切换、灯箱预览
 assets/
   logo-192.png / logo-512.png
   fonts/        Inter 展示字体、JetBrains Mono 等宽字体——自托管 woff2

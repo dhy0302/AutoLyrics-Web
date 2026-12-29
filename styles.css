@@ -99,7 +99,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .nav__brand {
-  display: flex; align-items: center; gap: 9px;
+  display: flex; align-items: center; gap: 9px; white-space: nowrap;
   font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; text-decoration: none;
 }
 .nav__brand img { width: 24px; height: 24px; border-radius: 6px; }
@@ -110,6 +110,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 .nav__links a:hover { opacity: 0.68; }
 .nav__actions { display: flex; align-items: center; gap: 6px; }
+.lang-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding-inline: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px; background: transparent; cursor: pointer;
+  font-size: 0.85rem; font-weight: 650; white-space: nowrap;
+}
+.lang-btn:hover { background: var(--surface-container); }
+.lang-btn svg { width: 16px; height: 16px; flex: none; }
 .theme-btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px;
   border: 0; border-radius: 999px; background: transparent; cursor: pointer;
@@ -330,8 +339,14 @@ html.dark .theme-btn .moon { display: block; }
   :root { --page-margin: 48px; --section-gap: 96px; }
 }
 @media (max-width: 599px) {
-  .nav__links a { padding-inline: 8px; font-size: 0.85rem; }
+  .nav__inner { gap: 8px; }
+  .nav__brand { gap: 7px; font-size: 0.95rem; }
+  .nav__links { gap: 0; }
+  .nav__links a { padding-inline: 6px; font-size: 0.85rem; }
   .nav__links a:nth-child(3), .nav__links a:nth-child(4) { display: none; }
+  .lang-btn { padding-inline: 9px; font-size: 0.8rem; }
+  .lang-btn svg { display: none; }
+  .theme-btn { width: 36px; height: 36px; }
   .voice-pair { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
