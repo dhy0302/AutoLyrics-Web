@@ -34,7 +34,9 @@
     <div class="nav__actions">
       <button class="lang-btn" type="button" data-lang-toggle data-i18n-attr="aria-label:nav.langAria,title:nav.langAria" aria-label="切换到英文" title="切换到英文">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-        <span data-lang-label>EN</span>
+        <span class="lang-btn__opt is-active" data-lang-opt="zh">中</span>
+        <span class="lang-btn__sep" aria-hidden="true">/</span>
+        <span class="lang-btn__opt" data-lang-opt="en">EN</span>
       </button>
       <button class="theme-btn" type="button" data-i18n-attr="aria-label:nav.themeAria,title:nav.themeAria" aria-label="切换明暗主题" title="切换明暗主题">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -59,6 +61,59 @@
       <button class="media-figure" style="border:0;background:none;padding:0;cursor:zoom-in" data-lightbox="assets/shots/s0.jpg" data-i18n-attr="aria-label:hero.zoomAria" data-caption-key="hero.cap" data-caption="歌词页 · 流光背景与逐字染色" aria-label="放大查看歌词页">
         <img src="assets/shots/s0.jpg" data-i18n-attr="alt:hero.imgAlt" alt="Auto Lyrics 歌词页：流光背景上的逐字高亮歌词" width="1440" height="3136" />
       </button>
+    </div>
+  </section>
+
+  <!-- ============ 为什么还需要 Auto Lyrics ============ -->
+  <section class="salt-section" id="why">
+    <h2 class="features-title" data-i18n="why.title">为什么还需要 Auto Lyrics</h2>
+    <p class="compare-intro" data-i18n="why.intro">Spotify 的歌词只停留在它的应用里：版式固定、逐字覆盖有限、切出应用就没了。Auto Lyrics 把歌词从播放器里解放出来，贴在你使用的任何地方。</p>
+    <div class="compare-groups">
+      <div class="compare-group compare-group--spotify">
+        <h3 data-i18n="why.spotifyTitle">Spotify 自带歌词</h3>
+        <p class="compare-group__note" data-i18n="why.spotifyNote">只覆盖 Spotify 应用内播放</p>
+        <ul class="compare-list">
+          <li>
+            <span class="compare-label" data-i18n="why.label1">歌词页</span>
+            <p data-i18n="why.bad1">版式固定，字号、字色、背景都不能改，也没有随封面变化的流光效果。</p>
+          </li>
+          <li>
+            <span class="compare-label" data-i18n="why.label2">逐字歌词</span>
+            <p data-i18n="why.bad2">逐字显示仅覆盖部分曲库、语言与地区；本地文件和其他播放器的歌拿不到逐字时间轴。</p>
+          </li>
+          <li>
+            <span class="compare-label" data-i18n="why.label3">悬浮窗</span>
+            <p data-i18n="why.bad3">没有系统级桌面悬浮歌词，切到别的 App 歌词就跟着消失。</p>
+          </li>
+          <li>
+            <span class="compare-label" data-i18n="why.label4">播放范围</span>
+            <p data-i18n="why.bad4">只服务 Spotify 自身播放的歌曲，无法给其他音乐 App 配歌词。</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="compare-group compare-group--auto">
+        <h3>Auto Lyrics</h3>
+        <p class="compare-group__note" data-i18n="why.autoNote">不绑定播放器，歌词跟着你走</p>
+        <ul class="compare-list">
+          <li>
+            <span class="compare-label" data-i18n="why.label1">歌词页</span>
+            <p data-i18n="why.good1">封面驱动流光背景与字色，字号、透明度、逐字开关与高亮位置都能按习惯调。</p>
+          </li>
+          <li>
+            <span class="compare-label" data-i18n="why.label2">逐字歌词</span>
+            <p data-i18n="why.good2">QQ、网易云、酷狗、酷我、Lrclib 五源择优，有逐字就卡拉 OK 式擦亮，没有退回整行；200 / 100 / 50 ms 与全局偏移可调。</p>
+          </li>
+          <li>
+            <span class="compare-label" data-i18n="why.label3">悬浮窗</span>
+            <p data-i18n="why.good3">独立悬浮窗跨应用常驻，七项工具栏、透明背景，锁定时只剩歌词且整窗点击穿透。</p>
+          </li>
+          <li>
+            <span class="compare-label" data-i18n="why.label4">播放范围</span>
+            <p data-i18n="why.good4">读取系统 MediaSession，任何走 MediaSession 的音乐 App 和本地文件都能用，不绑定播放器。</p>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 

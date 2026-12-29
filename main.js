@@ -19,8 +19,7 @@
         feedback: "反馈",
         navAria: "主导航",
         themeAria: "切换明暗主题",
-        langAria: "切换到英文",
-        langLabel: "EN"
+        langAria: "切换到英文"
       },
       hero: {
         titleHtml: "歌词随声，<br />逐字可见",
@@ -29,6 +28,27 @@
         cap: "歌词页 · 流光背景与逐字染色",
         zoomAria: "放大查看歌词页",
         imgAlt: "Auto Lyrics 歌词页：流光背景上的逐字高亮歌词"
+      },
+      why: {
+        title: "为什么还需要 Auto Lyrics",
+        intro:
+          "Spotify 的歌词只停留在它的应用里：版式固定、逐字覆盖有限、切出应用就没了。Auto Lyrics 把歌词从播放器里解放出来，贴在你使用的任何地方。",
+        spotifyTitle: "Spotify 自带歌词",
+        spotifyNote: "只覆盖 Spotify 应用内播放",
+        autoNote: "不绑定播放器，歌词跟着你走",
+        label1: "歌词页",
+        label2: "逐字歌词",
+        label3: "悬浮窗",
+        label4: "播放范围",
+        bad1: "版式固定，字号、字色、背景都不能改，也没有随封面变化的流光效果。",
+        bad2: "逐字显示仅覆盖部分曲库、语言与地区；本地文件和其他播放器的歌拿不到逐字时间轴。",
+        bad3: "没有系统级桌面悬浮歌词，切到别的 App 歌词就跟着消失。",
+        bad4: "只服务 Spotify 自身播放的歌曲，无法给其他音乐 App 配歌词。",
+        good1: "封面驱动流光背景与字色，字号、透明度、逐字开关与高亮位置都能按习惯调。",
+        good2:
+          "QQ、网易云、酷狗、酷我、Lrclib 五源择优，有逐字就卡拉 OK 式擦亮，没有退回整行；200 / 100 / 50 ms 与全局偏移可调。",
+        good3: "独立悬浮窗跨应用常驻，七项工具栏、透明背景，锁定时只剩歌词且整窗点击穿透。",
+        good4: "读取系统 MediaSession，任何走 MediaSession 的音乐 App 和本地文件都能用，不绑定播放器。"
       },
       download: {
         heading: "在你的设备上听",
@@ -162,8 +182,7 @@
         feedback: "Feedback",
         navAria: "Main navigation",
         themeAria: "Toggle light and dark theme",
-        langAria: "切换到中文",
-        langLabel: "中文"
+        langAria: "Switch to Chinese"
       },
       hero: {
         titleHtml: "Lyrics in sync,<br />word by word",
@@ -172,6 +191,32 @@
         cap: "Lyrics screen · flowing backdrop and album-driven colors",
         zoomAria: "Enlarge the lyrics screen",
         imgAlt: "Auto Lyrics lyrics screen: word-by-word highlighting over a flowing album-art backdrop"
+      },
+      why: {
+        title: "Why Auto Lyrics",
+        intro:
+          "Spotify keeps lyrics inside its own app: a fixed layout, limited word-by-word coverage, and nothing once you switch away. Auto Lyrics sets lyrics free from any single player.",
+        spotifyTitle: "Spotify's built-in lyrics",
+        spotifyNote: "Only inside the Spotify app",
+        autoNote: "No player lock-in — lyrics go where you go",
+        label1: "Lyrics screen",
+        label2: "Word-by-word",
+        label3: "Floating window",
+        label4: "Playback scope",
+        bad1:
+          "Fixed layout — font size, colors and background can't be changed, with no cover-driven ambient backdrop.",
+        bad2:
+          "Word-by-word reveal is limited to selected catalogs, languages and regions; local files and other players have no word timing.",
+        bad3: "No system-level floating lyrics — switch to another app and the lyrics disappear.",
+        bad4: "Only covers what plays inside Spotify, with no lyrics for other music apps.",
+        good1:
+          "Album-art-driven flowing backdrop and lyric colors; adjustable size, opacity, word sync and active-line position.",
+        good2:
+          "Five built-in sources (QQ Music, NetEase Cloud, Kugou, Kuwo, Lrclib); karaoke-style sweeping when timing exists, whole-line fallback otherwise. 200 / 100 / 50 ms ticks and global offset.",
+        good3:
+          "An independent layer that stays across apps, with seven controls, transparent background and click-through lock mode.",
+        good4:
+          "Reads system MediaSession — any music app or local file that reports playback state works, with no player lock-in."
       },
       download: {
         heading: "Listen on your devices",
@@ -329,7 +374,6 @@
 
   var currentLang = "zh";
   var langBtn = document.querySelector("[data-lang-toggle]");
-  var langLabel = document.querySelector("[data-lang-label]");
   var lbCap = document.getElementById("lightbox-cap");
   var lb = document.getElementById("lightbox");
   var activeTrigger = null;
@@ -374,7 +418,9 @@
       langBtn.setAttribute("aria-label", dict.nav.langAria);
       langBtn.setAttribute("title", dict.nav.langAria);
     }
-    if (langLabel) langLabel.textContent = dict.nav.langLabel;
+    document.querySelectorAll("[data-lang-opt]").forEach(function (el) {
+      el.classList.toggle("is-active", el.getAttribute("data-lang-opt") === lang);
+    });
 
     /* 灯箱若处于打开状态，同步刷新说明文字 */
     if (lb && !lb.hidden && lbCap && activeTrigger) {
@@ -392,10 +438,12 @@
     if (el) el.setAttribute(attr, value);
   }
 
-  /* ---------- 语言切换 ---------- */
+  /* ---------- 语言切换（可点具体选项，也可点按钮切换） ---------- */
   if (langBtn) {
-    langBtn.addEventListener("click", function () {
-      applyLanguage(currentLang === "zh" ? "en" : "zh");
+    langBtn.addEventListener("click", function (e) {
+      var opt = e.target && e.target.closest ? e.target.closest("[data-lang-opt]") : null;
+      var target = opt ? opt.getAttribute("data-lang-opt") : (currentLang === "zh" ? "en" : "zh");
+      if (target !== currentLang) applyLanguage(target);
     });
   }
 

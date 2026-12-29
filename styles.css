@@ -119,6 +119,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 .lang-btn:hover { background: var(--surface-container); }
 .lang-btn svg { width: 16px; height: 16px; flex: none; }
+.lang-btn__opt { opacity: 0.5; transition: opacity 0.2s ease; }
+.lang-btn__opt.is-active {
+  opacity: 1; font-weight: 800;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
+}
+.lang-btn__sep { opacity: 0.32; font-size: 0.8em; }
 .theme-btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px;
   border: 0; border-radius: 999px; background: transparent; cursor: pointer;
@@ -232,6 +238,40 @@ html.dark .theme-btn .moon { display: block; }
 .platform-links a:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
 .platform-note { font-size: 0.9rem; color: color-mix(in srgb, currentColor 72%, transparent); }
 
+/* ---------- Spotify 对照 ---------- */
+.compare-intro {
+  max-width: 56rem; margin-bottom: var(--grid-gap);
+  font-size: clamp(1rem, 1.45vw, 1.2rem); line-height: 1.65;
+  color: var(--on-surface-variant);
+}
+.compare-groups {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap);
+}
+.compare-group {
+  padding: var(--card-inset); border-radius: var(--radius-card);
+  background: var(--surface-container);
+}
+.compare-group--spotify { color: var(--on-surface-variant); }
+.compare-group--auto { background: var(--primary-container); color: var(--on-primary-container); }
+.compare-group h3 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 740; line-height: 1.2; letter-spacing: -0.02em;
+}
+.compare-group__note {
+  margin-top: 6px; font-size: 0.9rem; font-weight: 600;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+.compare-list { margin-top: 16px; }
+.compare-list li {
+  padding-block: 14px;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.compare-list li:last-child { padding-bottom: 0; }
+.compare-label { display: block; font-weight: 750; font-size: 0.95rem; }
+.compare-list p {
+  margin-top: 4px; font-size: 0.9rem; line-height: 1.65;
+  color: color-mix(in srgb, currentColor 84%, transparent);
+}
+
 /* ---------- 大图文长卡 ---------- */
 .features-title { margin-bottom: var(--grid-gap); }
 .feature {
@@ -321,7 +361,7 @@ html.dark .theme-btn .moon { display: block; }
 /* ---------- 断点（与盐站一致） ---------- */
 @media (min-width: 600px) {
   :root { --page-margin: 24px; --card-inset: 24px; --section-gap: 64px; }
-  .download-groups, .detail-grid, .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .download-groups, .compare-groups, .detail-grid, .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 840px) {
   :root { --page-margin: 32px; --grid-gap: 24px; --card-inset: 32px; --section-gap: 80px; --radius-hero: 48px; }
