@@ -1,6 +1,9 @@
-/* Auto Lyrics 官网 · 交互：中英文切换、明暗主题、灯箱预览 */
+/* Auto Lyrics 官网 · 交互：中英文切换、明暗主题、灯箱预览、版本号自动获取 */
 (function () {
   "use strict";
+
+  var RELEASES_API = "https://api.github.com/repos/dhy0302/AutoLyrics/releases/latest";
+  var RELEASE_TTL = 5 * 60 * 1000;
 
   var I18N = {
     zh: {
@@ -52,12 +55,14 @@
       },
       download: {
         heading: "在你的设备上听",
-        all: "全部渠道与安装说明",
+        all: "全部版本与安装说明",
         group1: "手机与平板",
         req: "系统要求",
         reqNote: "Android 8.0（API 26）+ · 通用单包 · 无 native 库",
         pkg: "安装包",
-        pkgNote: "release 约 2.3 MB · v1.20.11 build 302",
+        pkgDynamic: "release 约 {size} MB · v{name} build {code}",
+        pkgDynamicNoSize: "release · v{name} build {code}",
+        pkgStatic: "release 约 2.3 MB · v1.20.14 build 305",
         allVersions: "全部历史版本",
         group2: "播放来源与显示",
         source: "播放来源",
@@ -71,7 +76,7 @@
         title: "从 2026 年起，持续打磨逐字同步",
         intro:
           "切到别的 App 后歌词停在退出时的那一句？把前台服务、看门狗和电池优化逐一排查，才定位到进程被系统冻结。兼容旧文件标签、验证切歌封面归属、测试八轮阈值打分，这些遇到过的问题，都为下一版留下了可以复用的测试经验。",
-        history: "查看开发与发布记录",
+        history: "查看更新日志",
         storyTitle: "用真机验证后台保活",
         storyBody:
           "后台服务与歌词通知共用同一个 ID，通知栏始终只有一条。每隔三秒巡检关键协程，哪一路停摆就单独重启哪一路；取词失败按 3 / 10 / 30 / 60 / 120 秒退避重试，网络恢复后无需任何操作即可补上。",
@@ -96,7 +101,7 @@
         title: "歌词页与桌面悬浮窗",
         s1Title: "点开任意一行，跳到那一句",
         s1Body:
-          "高亮行固定在屏幕从上往下 7/16（43.75%）处，点任意一行可跳到对应时间，手动滑动后 3 秒恢复跟随。重取期间旧歌词淡化而不闪空，拿不到逐字数据就退回整行高亮。",
+          "高亮行固定在屏幕从上往下 7/16（43.75%）处，点任意一行可跳到对应时间，手动滑动松手后 1.5 秒恢复跟随。重取期间旧歌词淡化而不闪空，拿不到逐字数据就退回整行高亮。",
         s1Link: "了解歌词页",
         s1Cap: "流光背景与随封面变化的字色",
         s1Caption: "字色随封面而变，每首歌都不一样。",
@@ -129,7 +134,6 @@
         d1Title: "对不上拍子？把过程摊开看",
         d1Body:
           "歌词页右下角「歌词源」圆钮进入排查页：逐字时间轴诊断、每个源的成败与原因、候选得分、手填重搜与「选用」锁定，都能边播边看。",
-        d1Link: "了解排查页",
         d2Title: "真实用户怎么说",
         d2Body:
           "「兄弟你这个悬浮窗歌词太好用了……想看歌词的时候直接看就行了，牛逼啊」——来自 QQ 群「Lyricist New Start」的真实反馈。",
@@ -220,12 +224,14 @@
       },
       download: {
         heading: "Listen on your devices",
-        all: "All downloads and installation guides",
+        all: "All versions and installation guides",
         group1: "Phones and tablets",
         req: "Requirements",
         reqNote: "Android 8.0 (API 26)+ · universal APK · no native libraries",
         pkg: "Package",
-        pkgNote: "release ~2.3 MB · v1.20.11 build 302",
+        pkgDynamic: "release ~{size} MB · v{name} build {code}",
+        pkgDynamicNoSize: "release · v{name} build {code}",
+        pkgStatic: "release ~2.3 MB · v1.20.14 build 305",
         allVersions: "All versions",
         group2: "Playback sources and display",
         source: "Playback source",
@@ -239,7 +245,7 @@
         title: "Refining word-by-word sync since 2026",
         intro:
           "Switch to another app and the lyrics freeze on the last line? Walking through the foreground service, watchdog, and battery optimization pinpointed a frozen process. Old file tags, cover ownership after track changes, and eight rounds of threshold scoring — every issue left reusable test cases for the next release.",
-        history: "See the release history",
+        history: "View the changelog",
         storyTitle: "Background playback, tested on real devices",
         storyBody:
           "The background service and lyrics notification share one ID, so there is always a single notification. Key coroutines are checked every three seconds and restarted individually if stalled. Failed lookups back off at 3 / 10 / 30 / 60 / 120 seconds, then recover automatically when the network returns.",
@@ -264,7 +270,7 @@
         title: "Lyrics screen and floating desktop window",
         s1Title: "Tap any line to jump to that moment",
         s1Body:
-          "The active line sits at 7/16 (43.75%) from the top. Tap any line to seek, and manual scrolling resumes following after 3 seconds. Old lyrics fade gently while refetching, falling back to line highlighting when word timing is unavailable.",
+          "The active line sits at 7/16 (43.75%) from the top. Tap any line to seek, and following resumes 1.5 seconds after you let go of a manual scroll. Old lyrics fade gently while refetching, falling back to line highlighting when word timing is unavailable.",
         s1Link: "Explore the lyrics screen",
         s1Cap: "Flowing backdrop and cover-driven lyric colors",
         s1Caption: "Lyric colors adapt to the cover — every song looks different.",
@@ -297,7 +303,6 @@
         d1Title: "Out of sync? See every step",
         d1Body:
           "Tap the \"Lyric Source\" button at the bottom right of the lyrics screen for diagnostics: word-level timeline checks, per-source results and reasons, candidate scores, manual search and locked selection — all while playback continues.",
-        d1Link: "Explore the diagnostics screen",
         d2Title: "What users say",
         d2Body:
           "\"Bro, your floating lyrics are so good… whenever I want to see the lyrics I just look, awesome!\" — real feedback from the QQ group \"Lyricist New Start\".",
@@ -372,6 +377,7 @@
     } catch (e) {}
   }
 
+  var release = null;
   var currentLang = "zh";
   var langBtn = document.querySelector("[data-lang-toggle]");
   var lbCap = document.getElementById("lightbox-cap");
@@ -431,11 +437,66 @@
 
     try { localStorage.setItem("al-lang", lang); } catch (e) {}
     syncUrl(lang);
+    if (release) renderRelease();
+    else {
+      document.querySelectorAll("[data-release-info]").forEach(function (el) {
+        el.textContent = get("download.pkgStatic", lang);
+      });
+    }
   }
 
   function setMeta(selector, attr, value) {
     var el = document.querySelector(selector);
     if (el) el.setAttribute(attr, value);
+  }
+
+  /* ---------- 版本号自动获取（GitHub Releases，失败回退静态文案） ---------- */
+  function renderRelease() {
+    if (!release) return;
+    var tpl = release.sizeMb
+      ? get("download.pkgDynamic", currentLang)
+      : get("download.pkgDynamicNoSize", currentLang);
+    if (!tpl) return;
+    var text = tpl
+      .replace("{size}", release.sizeMb || "")
+      .replace("{name}", release.name)
+      .replace("{code}", release.code);
+    document.querySelectorAll("[data-release-info]").forEach(function (el) {
+      el.textContent = text;
+    });
+  }
+
+  function loadRelease() {
+    if (!window.fetch) return;
+    var cached = null;
+    try {
+      var raw = sessionStorage.getItem("al-release");
+      if (raw) cached = JSON.parse(raw);
+      if (cached && Date.now() - cached.at < RELEASE_TTL) {
+        release = cached.data;
+        renderRelease();
+        return;
+      }
+    } catch (e) {}
+    fetch(RELEASES_API, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        var tag = (j.tag_name || "").replace(/^v/, "");
+        var m = tag.match(/^([\d.]+)-build(\d+)$/);
+        if (!m) return;
+        var sizeMb = "";
+        (j.assets || []).forEach(function (a) {
+          if (/-release\.apk$/.test(a.name || "")) {
+            sizeMb = (Math.round((a.size / 1024 / 1024) * 10) / 10).toFixed(1);
+          }
+        });
+        release = { name: m[1], code: m[2], sizeMb: sizeMb };
+        renderRelease();
+        try {
+          sessionStorage.setItem("al-release", JSON.stringify({ at: Date.now(), data: release }));
+        } catch (e) {}
+      })
+      .catch(function () { /* 保留 HTML 里的静态回退版本号 */ });
   }
 
   /* ---------- 语言切换（可点具体选项，也可点按钮切换） ---------- */
@@ -497,4 +558,5 @@
   });
 
   applyLanguage(initialLang());
+  loadRelease();
 })();

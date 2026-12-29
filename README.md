@@ -5,6 +5,7 @@ Auto Lyrics 的开源项目展示页——排版参照 [saltplayer.com](https://
 - 纯静态：HTML + CSS + 少量原生 JS，无构建步骤、零依赖
 - 中 / 英文切换（右上角 `中 / EN` 按钮，当前语言高亮）：整页文案、标题、SEO 元信息、图片说明与文档链接同步切换，选择记忆在 `localStorage.al-lang`，也可用 `?lang=en` / `?lang=zh` 直达指定语言（首次访问跟随浏览器语言）
 - 亮色 / 暗色双主题（右上角切换，记忆在 localStorage）；主题色取自演讲站 `autolyrics-slides` 的浅绿底与品牌绿渐变（`#f4fbf6` / `#e7f8ee` / 渐变 `#dff5e7→#f3fbf0`、按钮 `#0a7d3a→#086c37`）
+- 版本号自动同步：页面加载时请求 GitHub `releases/latest` API，更新「安装包」一行的版本名、构建号与 release APK 体积，缓存 5 分钟（`sessionStorage.al-release`）；请求失败或离线时回退到 HTML 里的静态版本号，发版后无需手动改站
 - 版式骨架参照 Salt Player 官网的圆角卡片与留白节奏
 - 适配桌面 / 平板 / 手机（600 / 840 / 1200 断点 + `prefers-reduced-motion`）
 - 截图全部为真机 1440 原生宽 JPEG，点击可放大灯箱
@@ -17,7 +18,7 @@ index.html     单页内容（导航 / 首屏 / 为什么还需要 Auto Lyrics�
                在你的设备上听 / 持续打磨逐字同步 / 歌词页与桌面悬浮窗 /
                五源取词与开源 / 真实反馈 / 页脚）
 styles.css     设计令牌与全部样式（浅绿亮色 + 暗色，半径 28/48，响应式）
-main.js        中英文词条字典与切换、明暗主题切换、灯箱预览
+main.js        中英文词条字典与切换、明暗主题切换、灯箱预览、GitHub Release 版本号自动同步
 assets/
   logo-192.png / logo-512.png
   fonts/        Inter 展示字体、JetBrains Mono 等宽字体——自托管 woff2
@@ -45,7 +46,13 @@ vercel.json    Vercel 静态配置（cleanUrls / 长缓存头）
 | 「开源组件、创意工坊与开发预览」+ 两列细节 | 「五源取词、开源组件与真实反馈」+ 两列细节 |
 | 简洁两列页脚与版权行 | 同结构，链接指向 Auto Lyrics / 许可 / SaltUI / Miuix / 文档 |
 
-**文案与数据均来自 `AutoLyrics/README_ZH.md` 与 GitHub Releases**：v1.20.11 build 302、release 约 2.3 MB、Android 8.0+、五源 QQ→网易云→酷狗→酷我→Lrclib、0.55/0.25/0.20、八轮阈值 1.00→0.70、退避 3/10/30/60/120 秒、200/100/50 ms 三档精度、8 个核心依赖 Apache-2.0（152,983★）/ 22 项（302,175★）、真实用户反馈截图。
+## 链接策略
+
+- 只保留有明确落点的链接：下载类指向 GitHub Releases（`/latest` 或全部版本），文档类在中文版指向 `README_ZH.md` 对应章节、英文版指向 `README.md` 对应章节；不再放只能落回仓库首页的模糊锚点
+- 每个 README 锚点都按 GitHub 实际渲染的标题 id 核对过（如 `#后台自愈无需手动干预`、`#快速开始三步权限`）；说明内容在 README 里没有对应章节的卡片（如 App 内「歌词源」排查页）不放链接
+- 发布记录指向 `CHANGELOG.md`，反馈指向仓库 `Issues`，页脚补充文档链接与许可证
+
+**文案与数据均来自 `AutoLyrics/README_ZH.md`、`CHANGELOG.md` 与 GitHub Releases**：版本号与 APK 体积运行时自动获取（当前 v1.20.14 build 305、release 约 2.3 MB），Android 8.0+、五源 QQ→网易云→酷狗→酷我→Lrclib、0.55/0.25/0.20、八轮阈值 1.00→0.70、退避 3/10/30/60/120 秒、200/100/50 ms 三档精度、8 个核心依赖 Apache-2.0（152,983★）/ 22 项（302,175★）、真实用户反馈截图。
 
 ## 许可
 
